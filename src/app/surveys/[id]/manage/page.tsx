@@ -47,7 +47,7 @@ export default async function ManagePage({ params }: ManagePageProps) {
               Manage Survey
             </h1>
             <div className="flex items-center gap-4">
-              <Badge variant={result.survey.is_active ? "default" : "secondary"}>
+              <Badge variant={result.survey.is_active ? "default" : "outline"}>
                 {result.survey.is_active ? "Active" : "Inactive"}
               </Badge>
             </div>

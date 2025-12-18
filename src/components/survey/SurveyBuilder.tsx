@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import React, { useState } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/retroui/Button"
 import { Input } from "@/components/retroui/Input"
@@ -95,28 +95,20 @@ export function SurveyBuilder({ initialData, mode = "create" }: SurveyBuilderPro
         })),
       }
 
-      let result
       if (mode === "edit" && initialData?.surveyId) {
-        result = await updateSurvey(
-          initialData.surveyId,
-          formData
-        )
-      } else {
-        result = await createSurvey(formData)
-      }
-
-      if (result.success) {
-        if (mode === "create" && result.surveyId) {
-          router.push(
-            `/surveys/${result.surveyId}/success`
-          )
-        } else if (mode === "edit" && initialData?.surveyId) {
-          router.push(
-            `/surveys/${initialData.surveyId}/manage`
-          )
+        const result = await updateSurvey(initialData.surveyId, formData)
+        if (result.success) {
+          router.push(`/surveys/${initialData.surveyId}/manage`)
+        } else {
+          setError(result.error || "An error occurred")
         }
       } else {
-        setError(result.error || "An error occurred")
+        const result = await createSurvey(formData)
+        if (result.success) {
+          router.push(`/surveys/${result.surveyId}/success`)
+        } else {
+          setError(result.error || "An error occurred")
+        }
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "An error occurred")
@@ -133,7 +125,7 @@ export function SurveyBuilder({ initialData, mode = "create" }: SurveyBuilderPro
           <Input
             id="title"
             value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)}
             placeholder="Enter survey title..."
             required
             maxLength={200}
@@ -145,7 +137,7 @@ export function SurveyBuilder({ initialData, mode = "create" }: SurveyBuilderPro
           <Textarea
             id="description"
             value={description}
-            onChange={(e) => setDescription(e.target.value)}
+            onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setDescription(e.target.value)}
             placeholder="Add a description for your survey..."
             maxLength={1000}
             rows={3}

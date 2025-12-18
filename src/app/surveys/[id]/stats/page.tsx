@@ -5,10 +5,12 @@ import { getPublicStats } from "@/actions/stats"
 
 interface StatsPageProps {
   params: Promise<{ id: string }>
+  searchParams: Promise<{ key?: string }>
 }
 
-export default async function StatsPage({ params }: StatsPageProps) {
+export default async function StatsPage({ params, searchParams }: StatsPageProps) {
   const { id } = await params
+  const { key } = await searchParams
 
   const result = await getPublicStats(id)
 
@@ -23,6 +25,7 @@ export default async function StatsPage({ params }: StatsPageProps) {
         <StatsClient
           surveyId={id}
           initialStats={result.stats}
+          adminKey={key}
         />
       </main>
     </div>

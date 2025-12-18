@@ -75,8 +75,7 @@ export default async function ResultsPage({ params }: ResultsPageProps) {
                     </div>
                   ) : (
                     <ResponseChart
-                      question={question.question_text}
-                      options={question.options}
+                      question={question}
                     />
                   )}
                 </CardContent>

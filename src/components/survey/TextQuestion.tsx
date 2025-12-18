@@ -1,5 +1,6 @@
 "use client"
 
+import React from "react"
 import { Textarea } from "@/components/retroui/Textarea"
 import { Label } from "@/components/retroui/Label"
 
@@ -23,7 +24,7 @@ export function TextQuestion({ question, value, onChange }: TextQuestionProps) {
       <Textarea
         id={question.id}
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => onChange(e.target.value)}
         required={question.is_required}
         placeholder="Type your answer here..."
         rows={4}

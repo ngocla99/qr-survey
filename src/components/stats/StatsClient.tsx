@@ -19,9 +19,10 @@ interface StatsData {
 interface StatsClientProps {
   surveyId: string
   initialStats: StatsData
+  adminKey?: string
 }
 
-export function StatsClient({ surveyId, initialStats }: StatsClientProps) {
+export function StatsClient({ surveyId, initialStats, adminKey }: StatsClientProps) {
   const router = useRouter()
   const [stats, setStats] = useState<StatsData>(initialStats)
   const [isRefreshing, setIsRefreshing] = useState(false)
@@ -77,21 +78,25 @@ export function StatsClient({ surveyId, initialStats }: StatsClientProps) {
 
       {/* Action Buttons */}
       <div className="flex flex-wrap gap-4">
-        <Button asChild variant="outline">
-          <Link href={`/surveys/${surveyId}/manage?key=${adminKey}`}>
-            Manage Survey
-          </Link>
-        </Button>
+        {adminKey && (
+          <Button asChild variant="outline">
+            <Link href={`/surveys/${surveyId}/manage?key=${adminKey}`}>
+              Manage Survey
+            </Link>
+          </Button>
+        )}
         <Button asChild variant="outline">
           <Link href={`/s/${surveyId}`}>
             View Public Form
           </Link>
         </Button>
-        <Button asChild variant="outline">
-          <Link href={`/surveys/${surveyId}/success?key=${adminKey}`}>
-            View QR Code
-          </Link>
-        </Button>
+        {adminKey && (
+          <Button asChild variant="outline">
+            <Link href={`/surveys/${surveyId}/success?key=${adminKey}`}>
+              View QR Code
+            </Link>
+          </Button>
+        )}
       </div>
     </div>
   )

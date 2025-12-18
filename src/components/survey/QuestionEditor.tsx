@@ -1,5 +1,6 @@
 "use client"
 
+import React from "react"
 import { Button } from "@/components/retroui/Button"
 import { Input } from "@/components/retroui/Input"
 import { Label } from "@/components/retroui/Label"
@@ -77,7 +78,7 @@ export function QuestionEditor({
           <Input
             id={`question-text-${index}`}
             value={question.question_text}
-            onChange={(e) => updateQuestion({ question_text: e.target.value })}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateQuestion({ question_text: e.target.value })}
             placeholder="Enter your question..."
             required
           />
@@ -122,7 +123,7 @@ export function QuestionEditor({
               <div key={optionIndex} className="flex gap-2">
                 <Input
                   value={option.option_text}
-                  onChange={(e) => updateOption(optionIndex, e.target.value)}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateOption(optionIndex, e.target.value)}
                   placeholder={`Option ${optionIndex + 1}`}
                   required
                 />
