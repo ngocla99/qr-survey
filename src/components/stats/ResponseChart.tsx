@@ -157,7 +157,6 @@ export function ResponseChart({ question, index }: ResponseChartProps) {
                   </div>
                   <div className="flex gap-4">
                     <span className="font-bold">{option.count}</span>
-                    <span className="text-gray-600">({option.percentage}%)</span>
                   </div>
                 </div>
               ))}
