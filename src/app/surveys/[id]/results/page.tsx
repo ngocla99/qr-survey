@@ -33,53 +33,29 @@ export default async function ResultsPage({ params }: ResultsPageProps) {
             <p className="text-lg text-gray-600">Public Results</p>
           </div>
 
-          {/* QR Code */}
-          <QRCodeDisplay url={surveyUrl} title="Scan to Take Survey" />
-
-          {/* Total Responses */}
-          <StatCard
-            title="Total Responses"
-            value={stats.totalResponses}
-            icon="📊"
-          />
+          {/* Stats Overview */}
+          <div className="grid gap-6 md:grid-cols-3">
+            <div className="md:col-span-1">
+              <QRCodeDisplay url={surveyUrl} title="Scan to Take Survey" />
+            </div>
+            <div className="md:col-span-2">
+              <StatCard
+                title="Total Responses"
+                value={stats.totalResponses}
+                icon="📊"
+                description="Total number of people who completed this survey"
+              />
+            </div>
+          </div>
 
           {/* Questions Stats */}
           <div className="space-y-6">
             {stats.questions.map((question: any, index: number) => (
-              <Card key={question.id}>
-                <CardHeader>
-                  <CardTitle>
-                    Question {index + 1}: {question.question_text}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  {question.question_type === "text" ? (
-                    <div className="space-y-2">
-                      <p className="font-semibold text-gray-700">
-                        Responses ({question.textAnswers.length}):
-                      </p>
-                      {question.textAnswers.length > 0 ? (
-                        <div className="max-h-96 space-y-2 overflow-y-auto">
-                          {question.textAnswers.map((answer: string, idx: number) => (
-                            <div
-                              key={idx}
-                              className="rounded border-2 border-gray-200 bg-white p-3"
-                            >
-                              {answer}
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <p className="text-gray-500">No responses yet</p>
-                      )}
-                    </div>
-                  ) : (
-                    <ResponseChart
-                      question={question}
-                    />
-                  )}
-                </CardContent>
-              </Card>
+              <ResponseChart
+                key={question.id}
+                question={question}
+                index={index}
+              />
             ))}
           </div>
         </div>

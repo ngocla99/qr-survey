@@ -6,8 +6,6 @@ import { useRouter } from "next/navigation"
 import { Button } from "@/components/retroui/Button"
 import { StatCard } from "@/components/stats/StatCard"
 import { ResponseChart } from "@/components/stats/ResponseChart"
-import { LiveIndicator } from "@/components/stats/LiveIndicator"
-import { useRealtimeStats } from "@/hooks/useRealtimeStats"
 import { getPublicStats } from "@/actions/stats"
 
 interface StatsData {
@@ -36,26 +34,23 @@ export function StatsClient({ surveyId, initialStats, adminKey }: StatsClientPro
     setIsRefreshing(false)
   }
 
-  const { isLive } = useRealtimeStats(surveyId, refreshStats)
-
   return (
     <div className="space-y-6">
-      {/* Header with Live Indicator */}
+      {/* Header with Refresh Button */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-4xl font-[var(--font-heading)] font-bold">
             {stats.surveyTitle}
           </h1>
-          <p className="text-gray-600">Real-time Statistics Dashboard</p>
+          <p className="text-gray-600">Statistics Dashboard</p>
         </div>
         <div className="flex items-center gap-4">
-          <LiveIndicator isLive={isLive} />
           <Button
             variant="outline"
             onClick={refreshStats}
             disabled={isRefreshing}
           >
-            {isRefreshing ? "Refreshing..." : "Refresh"}
+            {isRefreshing ? "Refreshing..." : "Refresh Data"}
           </Button>
         </div>
       </div>

@@ -17,16 +17,46 @@ interface ResponseChartProps {
     options: Option[]
     textAnswers: string[]
   }
+  index?: number
 }
 
-const COLORS = ["#16a34a", "#22c55e", "#4ade80", "#86efac", "#bbf7d0"]
+const COLORS = [
+  "#4dc9f6",
+  "#f67019",
+  "#f53794",
+  "#537bc4",
+  "#acc236",
+  "#166a8f",
+  "#00a950",
+  "#58595b",
+  "#8549ba",
+  "#ff6384",
+  "#36a2eb",
+  "#cc65fe",
+  "#ffce56",
+  "#4bc0c0",
+  "#ff9f40",
+  "#9966ff",
+  "#45b39d",
+  "#5499c7",
+  "#af7ac5",
+  "#eb984e",
+  "#52be80",
+  "#f4d03f",
+  "#5dade2",
+  "#a569bd",
+  "#ec7063",
+  "#58d68d",
+]
 
-export function ResponseChart({ question }: ResponseChartProps) {
+export function ResponseChart({ question, index }: ResponseChartProps) {
+  const title = index !== undefined ? `Question ${index + 1}: ${question.question_text}` : question.question_text
+
   if (question.question_type === "text") {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">{question.question_text}</CardTitle>
+          <CardTitle className="text-lg">{title}</CardTitle>
         </CardHeader>
         <CardContent>
           {question.textAnswers.length === 0 ? (
@@ -62,7 +92,7 @@ export function ResponseChart({ question }: ResponseChartProps) {
   }
 
   const chartData = question.options.map((option) => ({
-    name: option.option_text,
+    name: option.option_text.split(":")[0].trim(),
     count: option.count,
     percentage: option.percentage,
   }))
@@ -72,7 +102,7 @@ export function ResponseChart({ question }: ResponseChartProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-lg">{question.question_text}</CardTitle>
+        <CardTitle className="text-lg">{title}</CardTitle>
       </CardHeader>
       <CardContent>
         {totalResponses === 0 ? (
@@ -88,7 +118,7 @@ export function ResponseChart({ question }: ResponseChartProps) {
                   height={100}
                   style={{ fontSize: "12px" }}
                 />
-                <YAxis />
+                <YAxis allowDecimals={false} />
                 <Tooltip
                   content={({ active, payload }) => {
                     if (active && payload && payload.length) {
@@ -123,7 +153,7 @@ export function ResponseChart({ question }: ResponseChartProps) {
                       className="h-4 w-4 rounded"
                       style={{ backgroundColor: COLORS[index % COLORS.length] }}
                     />
-                    <span>{option.option_text}</span>
+                    <span>{option.option_text.split(":")[0].trim()}</span>
                   </div>
                   <div className="flex gap-4">
                     <span className="font-bold">{option.count}</span>

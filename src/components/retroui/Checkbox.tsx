@@ -12,9 +12,9 @@ const checkboxVariants = cva("border-2 rounded", {
         "data-[state=checked]:bg-foreground data-[state=checked]:text-background",
     },
     size: {
-      sm: "h-4 w-4",
-      md: "h-5 w-5",
-      lg: "h-6 w-6",
+      sm: "h-4 w-4 min-w-4",
+      md: "h-5 w-5 min-w-5",
+      lg: "h-6 w-6 min-w-6",
     },
   },
   defaultVariants: {
